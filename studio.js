@@ -167,10 +167,52 @@ const skills=[
 ['Performance & release','Performans ve yayın','I profile scenes on devices and integrate sign-in, rankings, ads and localization.','Sahneleri cihaz üzerinde ölçüyor, oturum açma, sıralama, reklam ve dil desteği ekliyorum.','Unity Profiler · Android Logcat · CloudOnce · UGS · Unity Ads · AdMob · WebGL · HTML5 · JavaScript'],
 ['Teamwork','Ekip çalışması','I have worked as a developer and Scrum Master on the same team, coordinating tasks alongside implementation.','Aynı ekipte hem geliştirici hem Scrum Master olarak çalıştım, geliştirmeyle birlikte işlerin koordinasyonunu üstlendim.','Git · GitHub · Agile · Scrum · Trello']]
 const training=[
-['Academy & game jams','Akademi ve oyun etkinlikleri',['Oyun ve Uygulama Akademisi Mezuniyet Sertifikası','Girişimcilik Dersleri','Yapay Zeka Destekli Unity Eğitimi','Unity ile Oyun Geliştirme','Bootcamp Katılım Sertifikası','Oyun ve Uygulama AI Game Jam']],
+['Academy & game jams','Akademi ve oyun etkinlikleri',['Girişimcilik Dersleri','Oyun ve Uygulama Akademisi Mezuniyet Sertifikası','Yapay Zeka Destekli Unity Eğitimi','Unity ile Oyun Geliştirme','Bootcamp Katılım Sertifikası','Oyun ve Uygulama AI Game Jam']],
 ['Project management','Proje yönetimi',['Google Proje Yönetim Sertifikası','Proje Yönetimi Temelleri']],
 ['Unity & C#','Unity ve C#',['Unity C# | Profesyonel Düzeyde Mobil Oyun Geliştirme','Unity 2D Temel C# ve Doğru Kodlama Eğitimi','10 Adet Hyper-Casual Oyun Yapımı','Unity C# | Unity Sıfırdan Profesyonel Seviyeye Gelin','Beginner’s Guide to Multiplayer Game Development in Unity','C# Başlangıç ve İleri Düzey','The Ultimate Guide to Making a 2D Strategy Game in Unity','Unity ile Sıfırdan Çeşitli Oyun Sistemlerini Öğrenin','Unity ile Eğitici Oyunlar','Unity ile Dijital Oyun Geliştirmeye Giriş']]]
 let cat=0,skillIndex=0
+const allCourses=training.flatMap(entry=>entry[2])
+const courseFile=index=>'certificates/course-'+String(index+1).padStart(2,'0')+'.png'
+const viewer=document.createElement('dialog')
+viewer.id='cert-viewer'
+viewer.setAttribute('aria-labelledby','course-name')
+viewer.innerHTML='<div class="cert-top"><small id="course-count"></small><button type="button" class="dismiss">×</button></div><div class="paper"><img alt=""></div><div class="cert-foot"><button type="button" class="before">←</button><div aria-live="polite"><strong id="course-name"></strong><span id="notice"></span></div><button type="button" class="after">→</button></div>'
+document.body.appendChild(viewer)
+let current=0
+function showCourse(n){
+ current=(n+allCourses.length)%allCourses.length
+ const tr=document.documentElement.lang==='tr'
+ const field=s=>viewer.querySelector(s)
+ field('#course-count').textContent=(tr?'SERTİFİKA':'CERTIFICATE')+'   '+String(current+1).padStart(2,'0')+' / '+allCourses.length
+ field('img').src=courseFile(current)
+ field('img').alt=allCourses[current]
+ field('#course-name').textContent=allCourses[current]
+ field('#notice').textContent=tr?'Kişisel bilgiler gizlendi.':'Personal details removed.'
+ field('.dismiss').ariaLabel=tr?'Kapat':'Close'
+ field('.before').ariaLabel=tr?'Önceki sertifika':'Previous certificate'
+ field('.after').ariaLabel=tr?'Sonraki sertifika':'Next certificate'
+ if(!viewer.open)viewer.showModal()
+}
+viewer.querySelector('.before').onclick=()=>showCourse(current-1)
+viewer.querySelector('.after').onclick=()=>showCourse(current+1)
+viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.dismiss'))viewer.close()}
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowRight')showCourse(current+1)
+ if(e.key==='ArrowLeft')showCourse(current-1)
+}
+let origin
+viewer.ontouchstart=e=>origin=e.touches.length===1?e.touches[0]:null
+viewer.ontouchend=e=>{
+ if(!origin)return
+ const dx=e.changedTouches[0].clientX-origin.clientX,dy=e.changedTouches[0].clientY-origin.clientY
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2)showCourse(current+(dx<0?1:-1))
+ origin=null
+}
+document.querySelector('#training').onclick=e=>{
+ const trigger=e.target.closest('[data-course]')
+ if(trigger)showCourse(+trigger.dataset.course)
+}
+
 function studio(){
  const l=+ (document.documentElement.lang==='tr'),t=(a,b)=>l?b:a
  const heading=(tag,title)=>'<div class="label"><i></i>'+tag+'</div><h2>'+title+'</h2>'
@@ -273,7 +315,10 @@ mapDemo()
  const opened=[...el('training').querySelectorAll('details[open]')].map(d=>d.id)
  el('training').innerHTML=heading(t('EDUCATION','EĞİTİM'),t('Education & certificates','Eğitim ve sertifikalar'))+
  '<div class="bio"><h3>Anadolu Üniversitesi</h3><p>2021 – 2023 · '+t('Web Design and Coding','Web Tasarımı ve Kodlama')+'</p></div><div class="bio"><h3>Fırat Üniversitesi</h3><p>2014 – 2019 · '+t('Energy Systems Engineering studies','Enerji Sistemleri Mühendisliği eğitimi')+'</p></div>'+
- training.map((a,i)=>'<details class="record" id="cert'+i+'" '+(opened.includes('cert'+i)?'open':'')+'><summary>'+a[l]+' ('+a[2].length+')</summary><ul>'+a[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('')
+ training.map((a,i)=>`<details class="record" id="cert${i}" ${opened.includes('cert'+i)?'open':''}><summary>${a[l]} (${a[2].length})</summary><div class="courses">${a[2].map(x=>{
+ const n=allCourses.indexOf(x)
+ return `<button type="button" class="course" data-course="${n}" aria-haspopup="dialog"><span><img loading="lazy" alt="" src="${courseFile(n)}"><b aria-hidden="true">⤢</b></span>${x}</button>`
+ }).join('')}</div></details>`).join('')
 }
 const nav=document.querySelector('nav'),menu=document.querySelector('#menu')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'}
