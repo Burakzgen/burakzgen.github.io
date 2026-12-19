@@ -153,41 +153,6 @@ const archive=[
   "1518,1522",
   "A puzzle layout built around islands and the routes between them.",
   "Adalar ve aralarındaki bağlantılardan oluşan bir bulmaca düzeni."
- ],
- [
-  "Yandex Games",
-  "Web",
-  "",
-  "I prepared HTML5 and JavaScript mini-games and Unity WebGL builds for browser play.",
-  "Tarayıcıda oynanabilen HTML5 ve JavaScript mini oyunları ile Unity WebGL sürümleri hazırladım."
- ],
- [
-  "MoneyFlow",
-  "Web",
-  "",
-  "I prototyped an income and expense dashboard in React and Tailwind UI, with API data and automated checks and notifications in n8n.",
-  "React ve Tailwind UI ile gelir gider paneli prototipi geliştirdim. API verilerini n8n üzerinden otomatik kontroller ve bildirimlerle bağladım."
- ],
- [
-  "Signboard Food System",
-  "Web",
-  "",
-  "I prototyped a menu editor that renders product photos, prices and categories as video. A JSON feed updates the displays.",
-  "Ürün fotoğraflarını, fiyatları ve kategorileri videoya dönüştüren bir menü paneli prototipi hazırladım. Ekran güncellemeleri JSON akışıyla yapılıyor."
- ],
- [
-  "n8n",
-  "Web",
-  "",
-  "I connected APIs to build Telegram bots, RSS news monitoring and YouTube audio analysis workflows.",
-  "API’leri bir araya getirerek Telegram botu, RSS haber takibi ve YouTube ses analizi için iş akışları oluşturdum."
- ],
- [
-  "MATLAB",
-  "Research",
-  "",
-  "My university project explored training an artificial neural network in MATLAB.",
-  "Üniversite projemde MATLAB ile yapay sinir ağı eğitimi üzerine çalıştım."
  ]
 ]
 const labs=[
@@ -199,14 +164,13 @@ const skills=[
 ['Gameplay','Oyun mekanikleri','I build 2D and 3D levels, tune camera movement and manage how assets load.','2D ve 3D bölümler tasarlıyor, kamera hareketlerini ve içeriklerin yüklenmesini yönetiyorum.','Unity 6 · C# · Cinemachine · Tilemap · DOTween · Addressables · Timeline'],
 ['Art & audio','Görsel tasarım ve ses','I work on menus, character art, animation, video editing and instrument sounds.','Menü, karakter çizimi, animasyon, video kurgu ve enstrüman sesleri üzerinde çalışıyorum.','Photoshop · Illustrator · After Effects · Premiere Pro · Blender · Polyphone · SoundFont'],
 ['Multiplayer & XR','Çok oyunculu oyunlar ve XR','I test host and server setups and prototype interactions on phones and Meta Quest 2.','Farklı sunucu yapılarını test ediyor, telefon ve Meta Quest 2 için etkileşim prototipleri hazırlıyorum.','Mirror · Unity Netcode · Steam · AR Foundation · OpenXR · XR Interaction Toolkit'],
-['Performance & release','Performans ve yayın','I profile scenes on devices and integrate sign-in, rankings, ads and localization.','Sahneleri cihaz üzerinde ölçüyor, oturum açma, sıralama, reklam ve dil desteği ekliyorum.','Unity Profiler · Android Logcat · CloudOnce · UGS · Unity Ads · AdMob'],
-['Web & automation','Web ve otomasyon','I prototype dashboards and connect them to APIs and automated workflows.','Web panellerini prototipliyor, API ve otomasyon akışlarına bağlıyorum.','HTML5 · JavaScript · WebGL · React · Tailwind UI · n8n · JSON'],
+['Performance & release','Performans ve yayın','I profile scenes on devices and integrate sign-in, rankings, ads and localization.','Sahneleri cihaz üzerinde ölçüyor, oturum açma, sıralama, reklam ve dil desteği ekliyorum.','Unity Profiler · Android Logcat · CloudOnce · UGS · Unity Ads · AdMob · WebGL · HTML5 · JavaScript'],
 ['Teamwork','Ekip çalışması','I have worked as a developer and Scrum Master on the same team, coordinating tasks alongside implementation.','Aynı ekipte hem geliştirici hem Scrum Master olarak çalıştım, geliştirmeyle birlikte işlerin koordinasyonunu üstlendim.','Git · GitHub · Agile · Scrum · Trello']]
 const training=[
 ['Academy & game jams','Akademi ve oyun etkinlikleri',['Oyun ve Uygulama Akademisi Mezuniyet Sertifikası','Girişimcilik Dersleri','Yapay Zeka Destekli Unity Eğitimi','Unity ile Oyun Geliştirme','Bootcamp Katılım Sertifikası','Oyun ve Uygulama AI Game Jam']],
 ['Project management','Proje yönetimi',['Google Proje Yönetim Sertifikası','Proje Yönetimi Temelleri']],
 ['Unity & C#','Unity ve C#',['Unity C# | Profesyonel Düzeyde Mobil Oyun Geliştirme','Unity 2D Temel C# ve Doğru Kodlama Eğitimi','10 Adet Hyper-Casual Oyun Yapımı','Unity C# | Unity Sıfırdan Profesyonel Seviyeye Gelin','Beginner’s Guide to Multiplayer Game Development in Unity','C# Başlangıç ve İleri Düzey','The Ultimate Guide to Making a 2D Strategy Game in Unity','Unity ile Sıfırdan Çeşitli Oyun Sistemlerini Öğrenin','Unity ile Eğitici Oyunlar','Unity ile Dijital Oyun Geliştirmeye Giriş']]]
-let cat=0
+let cat=0,skillIndex=0
 function studio(){
  const l=+ (document.documentElement.lang==='tr'),t=(a,b)=>l?b:a
  const heading=(tag,title)=>'<div class="label"><i></i>'+tag+'</div><h2>'+title+'</h2>'
@@ -259,19 +223,36 @@ function mapDemo(){
  document.querySelector('#randomPath').onclick=()=>{let possible=[...cells.keys()].filter(k=>!walls.has(k)&&k!==start&&k!==target);route(possible[Math.floor(Math.random()*possible.length)])}
 }
 mapDemo()
- const types=['All','Mobile','PC','XR','Web','Research']
- const names=l?['Tümü','Mobil','PC','XR','Web','Araştırma']:types
+ const types=['All','Mobile','PC','XR']
+ const names=l?['Tümü','Mobil','PC','XR']:types
  let expanded=[...el('archive').querySelectorAll('details[open]')].map(e=>e.id)
- el('archive').innerHTML=heading(t('27 PROJECTS & PROTOTYPES','27 PROJE VE PROTOTİP'),t('Project archive','Proje arşivi'))+'<div class="row">'+names.map((n,i)=>'<button data-cat="'+i+'" aria-pressed="'+(cat===i)+'">'+n+'</button>').join('')+'</div>'+archive.map((a,i)=>{
+ el('archive').innerHTML=heading(t('22 PROJECTS & PROTOTYPES','22 PROJE VE PROTOTİP'),t('Project archive','Proje arşivi'))+'<div class="row">'+names.map((n,i)=>'<button data-cat="'+i+'" aria-pressed="'+(cat===i)+'">'+n+'</button>').join('')+'</div>'+archive.map((a,i)=>{
  if(cat&&types[cat]!==a[1])return ''
  const pics=a[2]?'<div class="shots">'+a[2].split(',').map((n,j)=>'<img loading="lazy" alt="'+a[0]+' '+(j+1)+'" src="'+n+'.jpeg">').join('')+'</div>':''
  return '<details class="record" id="item-'+i+'" '+(expanded.includes('item-'+i)?'open':'')+'><summary><small>'+names[types.indexOf(a[1])]+'</small>'+(a[2]?'<img class="thumb" loading="lazy" src="'+a[2].split(',')[0]+'.jpeg" alt="">':'<span class="glyph">'+['','◈','✦','◎','‹/›','∿'][types.indexOf(a[1])]+'</span>')+a[0]+'</summary><p>'+a[3+l]+'</p>'+pics+'</details>'
  }).join('')
  el('archive').onclick=e=>{if(e.target.dataset.cat!==undefined){cat=+e.target.dataset.cat;studio();el('archive').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
- el('skills').innerHTML=heading(t('EXPERIENCE','DENEYİM'),t('Where I’ve worked','Çalışma geçmişim'))+
- '<div class="bio"><div><small>2025 —</small><h3>'+t('Independent & freelance','Bağımsız projeler')+'</h3></div><p>'+t('I took THEO from environment design to store submission and built Cebirsel Hazineler for a university lecturer. Alongside client games, I prototyped web tools for restaurant menus and personal finance.','THEO’yu çevre tasarımından mağazaya gönderime kadar üstlendim. Bir öğretim görevlisi için Cebirsel Hazineler’i geliştirdim. Oyun projelerinin yanında restoran menüleri ve kişisel finans için web araçları prototipledim.')+'</p></div>'+
- '<div class="bio"><div><small>12 / 2020 — 10 / 2025</small><h3>EYPONR Games</h3></div><p>'+t('I worked on mobile and PC games for children, especially music and learning experiences. My work ranged from designing levels to optimizing scenes, testing multiplayer and preparing WebGL builds for Yandex Games.','Özellikle müzik ve eğitim odaklı mobil ve PC oyunlarında çalıştım. Bölüm tasarımı ve sahne optimizasyonundan çok oyunculu testlere ve Yandex Games için WebGL sürümlerine kadar farklı görevler aldım.')+'</p></div><br><br>'+
- heading(t('TOOLS & PRACTICE','ARAÇLAR VE UYGULAMALAR'),t('Skills','Beceriler'))+skills.map(a=>'<div class="skill"><h3>'+a[l]+'</h3><div><p>'+a[l+2]+'</p><b>'+a[4]+'</b></div></div>').join('')
+ el('experience').innerHTML=heading(t('EXPERIENCE','DENEYİM'),t('Where I’ve worked','Çalışma geçmişim'))+
+ '<div class="bio"><div><small>2025 —</small><h3>'+t('Independent & freelance','Bağımsız projeler')+'</h3></div><p>'+t('I took THEO from environment design to store submission and built Cebirsel Hazineler for a university lecturer.','THEO’yu çevre tasarımından mağazaya gönderime kadar üstlendim. Bir öğretim görevlisi için Cebirsel Hazineler’i geliştirdim.')+'</p></div>'+
+ '<div class="bio"><div><small>12 / 2020 — 10 / 2025</small><h3>EYPONR Games</h3></div><p>'+t('I worked on mobile and PC games for children, especially music and learning experiences. My work ranged from designing levels to optimizing scenes, testing multiplayer and preparing WebGL builds.','Özellikle müzik ve eğitim odaklı mobil ve PC oyunlarında çalıştım. Bölüm tasarımı ve sahne optimizasyonundan çok oyunculu testlere ve WebGL sürümlerine kadar farklı görevler aldım.')+'</p></div>'
+ const samples=[0,5,4,3,1]
+ const examples=[
+ ['I turned real step counts into gameplay and built four activities around walking, running, agility and swimming.','Gerçek adım sayılarını oyuna aktardım. Yürüyüş, koşu, çeviklik ve yüzme için dört etkinlik tasarladım.'],
+ ['I worked on a scrolling keyboard so players can reach all 88 notes without shrinking each key to fit the screen.','Oyuncuların 88 notaya ulaşabilmesi için tuşları küçültmeden kaydırılabilen bir piyano arayüzü üzerinde çalıştım.'],
+ ['I compared player-hosted matches with a separate server, then explored Mirror and Steam networking.','Oyuncunun ev sahipliği yaptığı maçları ayrı bir sunucuda çalışan sürümle karşılaştırdım. Mirror ve Steam ağ çözümlerini denedim.'],
+ ['I integrated Google Play services and AdMob alongside audio recording and sharing.','Ses kaydı ve paylaşımının yanı sıra Google Play servislerini ve AdMob’u entegre ettim.'],
+ ['As developer and Scrum Master I coordinated team tasks while building menus and character interactions.','Geliştirici ve Scrum Master olarak menüler ve karakter etkileşimleri üzerinde çalışırken ekibin görevlerini de koordine ettim.']]
+ const symbols=['M9 5 2 12l7 7m6-14 7 7-7 7M14 3l-4 18','M3 10v4m4-9v14m5-17v20m5-16v12m4-9v6','M5 7v9m14-9v9M7 5h10M7 18h10M3 3h4v4H3zM17 3h4v4h-4zM3 16h4v4H3zM17 16h4v4h-4z','M4 13h4l3-9 3 16 3-9h4','M3 20v-2a6 6 0 0112 0v2M6 7a3 3 0 106 0 3 3 0 10-6 0M16 5a3 3 0 010 6m1 3q5 0 5 6']
+ el('skills').innerHTML=heading(t('TOOLS IN ACTION','ARAÇLAR VE UYGULAMALAR'),t('Skills','Beceriler'))+
+ '<div class="skillset"><div class="skillnav">'+skills.map((a,i)=>`<button data-skill="${i}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbols[i]}"/></svg>${a[l]}</button>`).join('')+'</div><div id="skillproof" aria-live="polite"></div></div>'
+ function showSkill(i){
+ skillIndex=i
+ const a=skills[i],j=samples[i],p=projects[j]
+ el('skills').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ el('skillproof').innerHTML=`<small>${t('PROJECT','PROJE')} / 0${j+1}</small><h3>${p[0]}</h3><p>${examples[i][l]}</p><small>${t("My toolkit","Kullandığım araçlar")}</small><div class="toolset">${a[4].split(' · ').map(x=>'<span>'+x+'</span>').join('')}</div><a href="#${ids[j]}">${t('See project','Projeyi gör')} ↗</a>`
+ }
+ el('skills').onclick=e=>{const btn=e.target.closest('button');if(btn)showSkill(+btn.dataset.skill)}
+ showSkill(skillIndex)
  const opened=[...el('training').querySelectorAll('details[open]')].map(d=>d.id)
  el('training').innerHTML=heading(t('EDUCATION','EĞİTİM'),t('Education & certificates','Eğitim ve sertifikalar'))+
  '<div class="bio"><h3>Anadolu Üniversitesi</h3><p>2021 – 2023 · '+t('Web Design and Coding','Web Tasarımı ve Kodlama')+'</p></div><div class="bio"><h3>Fırat Üniversitesi</h3><p>2014 – 2019 · '+t('Energy Systems Engineering studies','Enerji Sistemleri Mühendisliği eğitimi')+'</p></div>'+

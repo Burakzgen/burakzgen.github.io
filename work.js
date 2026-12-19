@@ -149,24 +149,31 @@ const $=s=>document.querySelector(s), projects=[
   "Google Play"
  ]
 ],ids=["theo","sanctuary","ai-jam","piano-zoo","multiplayer-tanks","colorful-piano"]
-let tr=0,filter=0,active=0,slide=0
+let tr=0,chosen=0,active=0,slide=0
 const dialog=$('dialog')
 function render(){
- $('#filters').innerHTML=(tr?['Tümü','Mobil','PC']:['All','Mobile','PC']).map((a,i)=>'<button aria-pressed="'+(i===filter)+'" data-filter="'+i+'">'+a+'</button>').join('')
+ $('#picker').innerHTML=projects.map(([name,type,pics],i)=>`<button aria-pressed="${i===chosen}" data-pick="${i}"><img alt="" src="${pics[0]}.jpeg"><span>${['THEO','Sanctuary','AI Jam','Piano Zoo','Tanks','Colorful Piano'][i]}</span></button>`).join('')
 
  $('#projects').innerHTML=projects.map(([name,type,pics,role,short,story,tools,url,link],i)=>{
- if(filter&&type!==['','Mobile','PC'][filter])return ''
+ if(i!==chosen)return ''
  const img=pics.slice(0,i?1:3).map((x,j)=>'<img loading="lazy" src="'+x+'.jpeg" alt="'+name+' '+(j+1)+'">').join('')
  return `<article id="${ids[i]}">
  <button class="art" data-project="${i}" aria-label="${tr?'Galeriyi aç':'Open gallery'} · ${name}">${img}<b>⤢ &nbsp; 01 / 0${pics.length}</b></button>
  <div class="copy"><small>0${i+1} &nbsp; / &nbsp; ${tr&&type==='Mobile'?'Mobil':type} · ${role[tr]}</small><h3>${name}</h3><strong>${short[tr]}</strong>
- <p>${story[tr]}</p><p>${story[tr+2]}</p><div class="tools">${tools}</div>
- <div class="links"><button data-project="${i}">${tr?'Görseller':'View gallery'} ↗</button>${url?'<a href="'+url+'">'+link+' ↗</a>':''}</div></div></article>`
+ <p>${story[tr]}</p><div class="tools">${tools}</div>
+ <div class="links"><button data-project="${i}">${tr?'Detaylar ve galeri':'Details & gallery'} ↗</button>${url?'<a href="'+url+'">'+link+' ↗</a>':''}</div></div></article>`
  }).join('')
- if(filter!==2)$('#colorful-piano .art').insertAdjacentHTML('afterend','<div class="keys" aria-label="Piano">'+['C','D','E','F','G','A','B','C'].map((n,i)=>'<button data-key="'+i+'" aria-label="'+n+(i===7?'5':'4')+'">'+n+'</button>').join('')+'</div>')
+ if(chosen===5)$('#colorful-piano .art').insertAdjacentHTML('afterend','<div class="keys" aria-label="Piano">'+['C','D','E','F','G','A','B','C'].map((n,i)=>'<button data-key="'+i+'" aria-label="'+n+(i===7?'5':'4')+'">'+n+'</button>').join('')+'</div>')
  document.querySelectorAll('article').forEach(x=>watch.observe(x))
 }
-$('#filters').onclick=e=>{if(e.target.dataset.filter!==undefined){filter=+e.target.dataset.filter;history.replaceState(null,"","#work");render();$('#filters [aria-pressed=true]').focus({preventScroll:true})}}
+$('#picker').onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ chosen=Number(button.dataset.pick)
+ history.replaceState(null,'','#'+ids[chosen])
+ render()
+ $('#picker [aria-pressed=true]').focus({preventScroll:true})
+}
 $('#lang').onclick=()=>{
  tr=1-tr;document.documentElement.lang=tr?'tr':'en';$('#lang').textContent=tr?'EN':'TR'
  document.querySelectorAll('[data-tr]').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=tr?x.dataset.tr:x.dataset.en})
@@ -181,7 +188,7 @@ function photo(delta){
 function openProject(i,j=0){
  active=i;slide=j
  let [name,type,pics,role,short,story,tools,url,link]=projects[active]
- $('#detail').innerHTML='<img class="photo"><div class="slide row"><button id="prev" aria-label="'+(tr?'Önceki':'Previous')+'">←</button><span id="num" aria-live="polite"></span><button id="next" aria-label="'+(tr?'Sonraki':'Next')+'">→</button></div><div class="detail"><small>'+role[tr]+'</small><h2 id="projectName">'+name+'</h2></div>'
+ $('#detail').innerHTML='<img class="photo"><div class="slide row"><button id="prev" aria-label="'+(tr?'Önceki':'Previous')+'">←</button><span id="num" aria-live="polite"></span><button id="next" aria-label="'+(tr?'Sonraki':'Next')+'">→</button></div><div class="detail"><small>'+role[tr]+'</small><h2 id="projectName">'+name+'</h2><p>'+story[tr]+'</p><p>'+story[tr+2]+'</p></div>'
  photo(0);$('#prev').onclick=()=>photo(-1);$('#next').onclick=()=>photo(1)
  dialog.showModal();dialog.scrollTop=0
 }
@@ -214,8 +221,8 @@ window.addEventListener('keydown',e=>{
 function jump(){
  const id=location.hash.slice(1)
  if(!ids.includes(id))return
- if(!document.getElementById(id)){filter=0;render()}
- document.getElementById(id).scrollIntoView({behavior:'instant',block:'center'})
+ if(ids.indexOf(id)!==chosen){chosen=ids.indexOf(id);render()}
+ $('#work').scrollIntoView({behavior:'instant',block:'start'})
 }
 window.addEventListener('hashchange',jump)
 window.addEventListener('scroll',()=>$('#progress').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')',{passive:true})
