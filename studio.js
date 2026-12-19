@@ -1,0 +1,287 @@
+(()=>{
+const archive=[
+ [
+  "Cebirsel Hazineler",
+  "Mobile",
+  "",
+  "I built this maths adventure for a lecturer at Uludağ University in about ten working days. I handled the environments, puzzles, CloudOnce sign-in work, leaderboards and store submission.",
+  "Uludağ Üniversitesi’nden bir öğretim görevlisi için yaklaşık on iş gününde geliştirdim. Çevreleri ve bulmacaları tasarladım, CloudOnce ve giriş sistemi üzerinde çalıştım, liderlik tablosunu ekleyip oyunu mağazaya yükledim."
+ ],
+ [
+  "Real Piano",
+  "Mobile",
+  "",
+  "I integrated SoundFont instruments into an 88-key piano, refreshed the interface and optimized scenes. I also updated the advertising code.",
+  "88 tuşlu piyanoya SoundFont enstrümanlarını entegre ettim. Arayüzü yeniledim, sahneleri optimize ettim ve reklam kodlarını güncelledim."
+ ],
+ [
+  "Grab, Throw, Play! VR Piano",
+  "XR",
+  "",
+  "On Meta Quest 2, I worked on how players handle objects in a music lesson. I also helped build the environment and optimize performance with XR Interaction Toolkit, OpenXR and the Meta SDK.",
+  "Meta Quest 2 için hazırladığımız müzik eğitiminde nesnelerle etkileşim, çevre tasarımı ve performans üzerinde çalıştım. XR Interaction Toolkit, OpenXR ve Meta SDK kullandım."
+ ],
+ [
+  "Cartoon Game · Build",
+  "PC",
+  "3,4",
+  "I helped turn vehicle assembly and loading into a sequence of playable tasks for children. Each scene called for a different interaction.",
+  "Çocuklar için araç montajını ve yüklemeyi farklı sahnelerde oynanabilen görevlere dönüştüren mekanikler üzerinde çalıştım."
+ ],
+ [
+  "Cartoon Game · Race",
+  "PC",
+  "5,6",
+  "The second prototype lets children race the vehicles they build. I worked on tracks, race mechanics and choices of car, lap count and time.",
+  "İkinci prototipte çocuklar yaptıkları araçla yarışıyor. Pist düzeni, yarış mekanikleri, araç, tur ve süre seçimleri üzerinde çalıştım."
+ ],
+ [
+  "Escape the house",
+  "PC",
+  "12,13",
+  "In this solo horror project I designed a sequence of locked rooms, puzzles and obstacles, and used DOTween to animate interactions.",
+  "Tek başıma geliştirdiğim bu korku oyununda kilitli odalar, bulmacalar ve engeller tasarladım. Etkileşimlerde DOTween kullandım."
+ ],
+ [
+  "Card System",
+  "PC",
+  "14",
+  "I prototyped character control through cards. A head-to-head multiplayer mode remained a design idea.",
+  "Karakteri kartlarla kontrol etme fikrini prototipledim. Karşılıklı çok oyunculu mod tasarım aşamasında kaldı."
+ ],
+ [
+  "Party game study",
+  "PC",
+  "1613",
+  "I used a Pummel Party study to experiment with multiplayer sessions in Mirror. This was a learning prototype.",
+  "Pummel Party’den yola çıktığım bu öğrenme prototipinde Mirror ile çok oyunculu oturumlar üzerinde çalıştım."
+ ],
+ [
+  "Meow Cat Runner",
+  "Mobile",
+  "1808,1809",
+  "I designed levels and runner mechanics, worked on the interface and helped integrate ads.",
+  "Koşu mekanikleri ve bölüm tasarımı üzerinde çalıştım. Arayüz ve reklam entegrasyonuna katkıda bulundum."
+ ],
+ [
+  "Meow Music · Sound Cat Piano",
+  "Mobile",
+  "1701,1702",
+  "I added recording and sharing to a piano that plays cat sounds and worked with DOTween and Google Play services.",
+  "Kedi sesleriyle çalınan piyanoya kayıt ve paylaşım özelliklerini ekledim. DOTween ve Google Play servislerini kullandım."
+ ],
+ [
+  "My Little Labubu",
+  "Mobile",
+  "1721,1722,1723,1724",
+  "I worked on the virtual companion’s interface, visual design and game code.",
+  "Sanal arkadaş oyununun arayüzünü, görsel tasarımını ve oyun kodunu geliştiren ekipte çalıştım."
+ ],
+ [
+  "Labubu Unboxing Piano Games",
+  "Mobile",
+  "",
+  "I worked on arcade mechanics and level design, then contributed to the interface, character design and ad integration.",
+  "Arcade mekanikleri ve bölümler üzerinde çalıştım. Arayüze, karakter tasarımına ve reklam entegrasyonuna katkı sağladım."
+ ],
+ [
+  "Monster Dice Puzzle",
+  "Mobile",
+  "1572,1575,1576,1577",
+  "I connected the leaderboard to our studio API and worked on animation and effects. I helped submit builds to Google Play, iOS and Amazon.",
+  "Liderlik tablosunu stüdyonun API’sine bağladım. Animasyon, efektler ve Google Play, iOS ve Amazon sürümlerinin yayımlanmasında görev aldım."
+ ],
+ [
+  "War of Powers · Defence Games",
+  "Mobile",
+  "1578,1579,1580,1581",
+  "I built character mechanics, effects and animations. I added achievements, daily rewards and rankings, and contributed to localization.",
+  "Karakter mekanikleri, efektler ve animasyonlar hazırladım. Başarımlar, günlük ödüller ve sıralama ekledim, yerelleştirmeye katkıda bulundum."
+ ],
+ [
+  "4096 Cube Picking",
+  "Mobile",
+  "1552,1553,1554,1555",
+  "I handled art, gameplay and store delivery and used the publisher’s API for sign-in and rankings.",
+  "Görselleri, oyun mekaniklerini ve mağaza sürecini üstlendim. Yayıncının API’siyle giriş ve sıralama sistemlerini kurdum."
+ ],
+ [
+  "Brick Ball Blast",
+  "Mobile",
+  "1556,1557,1558",
+  "I made my own visual treatment for a brick-breaking study and implemented leaderboards and AdMob.",
+  "Tuğla kırma mekaniği için kendi görsel tasarımımı hazırladım. Sıralama ve AdMob entegrasyonlarını yaptım."
+ ],
+ [
+  "GPT-Games",
+  "Mobile",
+  "1524,1528,1531,1532",
+  "This prototype brought roughly 30 mini-games together, from racing to target practice. I worked with Timeline, DOTween, Addressables and language packs.",
+  "Yarıştan hedef vurmaya kadar yaklaşık 30 mini oyunu bir araya getiren bu prototipte Timeline, DOTween, Addressables ve dil paketleriyle çalıştım."
+ ],
+ [
+  "Tiny Learners’ World",
+  "Mobile",
+  "1533,1534",
+  "From my early learning portfolio. These scenes show the visual language of the activities.",
+  "Çocuklara yönelik eğitim çalışmalarımdan. Görseller etkinlik ekranlarının tasarımını gösteriyor."
+ ],
+ [
+  "JinyTalk Jr Phone",
+  "Mobile",
+  "1535,1525,1526,1527",
+  "A children’s phone interface. The gallery shows several screens from the project.",
+  "Çocuklar için telefon arayüzü. Galeride projenin farklı ekranları yer alıyor."
+ ],
+ [
+  "Mats Game",
+  "Mobile",
+  "1515,1516,1517",
+  "Three classroom environments from my education game portfolio.",
+  "Eğitim oyunu portföyümden üç sınıf ortamı."
+ ],
+ [
+  "Melody Elephant",
+  "Mobile",
+  "1519,1520,1521",
+  "A musical keypad built around an elephant character. See the variations in the instrument layout.",
+  "Fil karakteri etrafında tasarlanan müzikli tuş takımı ve farklı enstrüman düzenleri."
+ ],
+ [
+  "Ada Bulmaca",
+  "Mobile",
+  "1518,1522",
+  "A puzzle layout built around islands and the routes between them.",
+  "Adalar ve aralarındaki bağlantılardan oluşan bir bulmaca düzeni."
+ ],
+ [
+  "Yandex Games",
+  "Web",
+  "",
+  "I prepared HTML5 and JavaScript mini-games and Unity WebGL builds for browser play.",
+  "Tarayıcıda oynanabilen HTML5 ve JavaScript mini oyunları ile Unity WebGL sürümleri hazırladım."
+ ],
+ [
+  "MoneyFlow",
+  "Web",
+  "",
+  "I prototyped an income and expense dashboard in React and Tailwind UI, with API data and automated checks and notifications in n8n.",
+  "React ve Tailwind UI ile gelir gider paneli prototipi geliştirdim. API verilerini n8n üzerinden otomatik kontroller ve bildirimlerle bağladım."
+ ],
+ [
+  "Signboard Food System",
+  "Web",
+  "",
+  "I prototyped a menu editor that renders product photos, prices and categories as video. A JSON feed updates the displays.",
+  "Ürün fotoğraflarını, fiyatları ve kategorileri videoya dönüştüren bir menü paneli prototipi hazırladım. Ekran güncellemeleri JSON akışıyla yapılıyor."
+ ],
+ [
+  "n8n",
+  "Web",
+  "",
+  "I connected APIs to build Telegram bots, RSS news monitoring and YouTube audio analysis workflows.",
+  "API’leri bir araya getirerek Telegram botu, RSS haber takibi ve YouTube ses analizi için iş akışları oluşturdum."
+ ],
+ [
+  "MATLAB",
+  "Research",
+  "",
+  "My university project explored training an artificial neural network in MATLAB.",
+  "Üniversite projemde MATLAB ile yapay sinir ağı eğitimi üzerine çalıştım."
+ ]
+]
+const labs=[
+['Unity tools','Unity araçları','Audio-Management-Tool','Editor-Level-Designer-Education','ObjectPooling','UI-NotchDevices'],
+['Game systems','Oyun sistemleri','Hex-Grid-System','Portal-System','Laser-System','LineRenderer'],
+['Interaction','Etkileşim','Slice-Mechanic','Merge-Mechanic','Swerving-Mechanics','DynamicAnimations'],
+['Augmented reality','Artırılmış gerçeklik','AR-Furnish','AR-Face-Tracking','AR-Jet-Turbine-Simulation']]
+const skills=[
+['Gameplay','Oyun mekanikleri','I build 2D and 3D levels, tune camera movement and manage how assets load.','2D ve 3D bölümler tasarlıyor, kamera hareketlerini ve içeriklerin yüklenmesini yönetiyorum.','Unity 6 · C# · Cinemachine · Tilemap · DOTween · Addressables · Timeline'],
+['Art & audio','Görsel tasarım ve ses','I work on menus, character art, animation, video editing and instrument sounds.','Menü, karakter çizimi, animasyon, video kurgu ve enstrüman sesleri üzerinde çalışıyorum.','Photoshop · Illustrator · After Effects · Premiere Pro · Blender · Polyphone · SoundFont'],
+['Multiplayer & XR','Çok oyunculu oyunlar ve XR','I test host and server setups and prototype interactions on phones and Meta Quest 2.','Farklı sunucu yapılarını test ediyor, telefon ve Meta Quest 2 için etkileşim prototipleri hazırlıyorum.','Mirror · Unity Netcode · Steam · AR Foundation · OpenXR · XR Interaction Toolkit'],
+['Performance & release','Performans ve yayın','I profile scenes on devices and integrate sign-in, rankings, ads and localization.','Sahneleri cihaz üzerinde ölçüyor, oturum açma, sıralama, reklam ve dil desteği ekliyorum.','Unity Profiler · Android Logcat · CloudOnce · UGS · Unity Ads · AdMob'],
+['Web & automation','Web ve otomasyon','I prototype dashboards and connect them to APIs and automated workflows.','Web panellerini prototipliyor, API ve otomasyon akışlarına bağlıyorum.','HTML5 · JavaScript · WebGL · React · Tailwind UI · n8n · JSON'],
+['Teamwork','Ekip çalışması','I have worked as a developer and Scrum Master on the same team, coordinating tasks alongside implementation.','Aynı ekipte hem geliştirici hem Scrum Master olarak çalıştım, geliştirmeyle birlikte işlerin koordinasyonunu üstlendim.','Git · GitHub · Agile · Scrum · Trello']]
+const training=[
+['Academy & game jams','Akademi ve oyun etkinlikleri',['Oyun ve Uygulama Akademisi Mezuniyet Sertifikası','Girişimcilik Dersleri','Yapay Zeka Destekli Unity Eğitimi','Unity ile Oyun Geliştirme','Bootcamp Katılım Sertifikası','Oyun ve Uygulama AI Game Jam']],
+['Project management','Proje yönetimi',['Google Proje Yönetim Sertifikası','Proje Yönetimi Temelleri']],
+['Unity & C#','Unity ve C#',['Unity C# | Profesyonel Düzeyde Mobil Oyun Geliştirme','Unity 2D Temel C# ve Doğru Kodlama Eğitimi','10 Adet Hyper-Casual Oyun Yapımı','Unity C# | Unity Sıfırdan Profesyonel Seviyeye Gelin','Beginner’s Guide to Multiplayer Game Development in Unity','C# Başlangıç ve İleri Düzey','The Ultimate Guide to Making a 2D Strategy Game in Unity','Unity ile Sıfırdan Çeşitli Oyun Sistemlerini Öğrenin','Unity ile Eğitici Oyunlar','Unity ile Dijital Oyun Geliştirmeye Giriş']]]
+let cat=0
+function studio(){
+ const l=+ (document.documentElement.lang==='tr'),t=(a,b)=>l?b:a
+ const heading=(tag,title)=>'<div class="label"><i></i>'+tag+'</div><h2>'+title+'</h2>'
+ const el=id=>document.getElementById(id)
+ el('lab').innerHTML=heading('GITHUB   /   15',t('Inside my Unity projects','Unity projelerimin kodları'))+'<div class="demo"><div><small>'+t('WEB DEMO · BREADTH-FIRST SEARCH','WEB DEMOSU · GENİŞLİK ÖNCELİ ARAMA')+'</small><h3>'+t('Find a path','Yolunu bul')+'</h3><p>'+t('Pick a blue hexagon. The route takes the fewest steps around the obstacles. I built this browser demo for my portfolio.','Mavi bir altıgen seç. Rota, engellerin etrafından en az adımla geçer. Bu tarayıcı demosunu portföyüm için hazırladım.')+'</p><button id="randomPath">'+t('New target ↗','Yeni hedef ↗')+'</button><output id="steps"></output></div><svg id="board" viewBox="0 0 424 235"></svg></div>'+labs.map(g=>'<div class="bio"><h3>'+g[l]+'</h3><div>'+g.slice(2).map(n=>'<a href="https://github.com/Burakzgen/'+n+'">'+n.replaceAll('-',' ')+' ↗</a>').join('')+'</div></div>').join('')
+function mapDemo(){
+ const board=document.querySelector('#board'),NS='http://www.w3.org/2000/svg'
+ const cells=new Map(),start='1,3',walls=new Set(['3,1','3,2','3,3','3,4','6,2','6,3','6,4','6,5','8,2','8,1','1,5','9,5'])
+ function make(tag,attrs){
+ const n=document.createElementNS(NS,tag)
+ for(const a in attrs)n.setAttribute(a,attrs[a])
+ board.appendChild(n);return n
+ }
+ for(let r=0;r<7;r++)for(let c=0;c<11;c++){
+ let x=23+36*c+18*(r%2),y=23+r*31.18,id=c+','+r
+ let pts=Array.from({length:6},(_,j)=>[x+19*Math.sin(j*Math.PI/3),y+19*Math.cos(j*Math.PI/3)].join(',')).join(' ')
+ const cell=make('polygon',{points:pts,class:walls.has(id)?'wall':'tile'})
+ cells.set(id,{x,y,cell})
+ if(!walls.has(id))cell.onclick=()=>route(id)
+ }
+ const path=make('polyline',{fill:'none',stroke:'#ffc689','stroke-width':3,'stroke-linejoin':'round','pointer-events':'none'})
+ const dot=make('circle',{r:7,fill:'#ffe6bb','pointer-events':'none'})
+ let seq=0,target='10,3'
+ function route(end){
+ target=end
+ let queue=[start],parent=new Map([[start,null]])
+ for(let a of queue){
+ if(a===end)break
+ const u=cells.get(a)
+ for(let [k,n] of cells){
+ if(!walls.has(k)&&!parent.has(k)&&Math.hypot(n.x-u.x,n.y-u.y)<37){parent.set(k,a);queue.push(k)}
+ }}
+ if(!parent.has(end))return
+ const nodes=[]
+ for(let k=end;k!==null;k=parent.get(k))nodes.unshift(cells.get(k))
+ cells.forEach(({cell},k)=>{cell.classList.toggle('route',nodes.some(n=>n.cell===cell));cell.classList.toggle('end',k===end)})
+ path.setAttribute('points',nodes.map(n=>n.x+','+n.y).join(' '))
+ document.querySelector('#steps').textContent=(nodes.length-1)+(l?' adım':' steps')
+ const s=++seq,beg=performance.now()
+ function run(now){
+ if(seq!==s)return
+ const t=matchMedia('(prefers-reduced-motion:reduce)').matches?nodes.length-1:Math.min(nodes.length-1,Math.max(0,now-beg)/95)
+ const a=nodes[Math.floor(t)],b=nodes[Math.ceil(t)]
+ for(const key of ['x','y'])dot.setAttribute('c'+key,a[key]+(b[key]-a[key])*(t%1))
+ if(t<nodes.length-1)requestAnimationFrame(run)
+ }
+ requestAnimationFrame(run)
+ }
+ route(target)
+ document.querySelector('#randomPath').onclick=()=>{let possible=[...cells.keys()].filter(k=>!walls.has(k)&&k!==start&&k!==target);route(possible[Math.floor(Math.random()*possible.length)])}
+}
+mapDemo()
+ const types=['All','Mobile','PC','XR','Web','Research']
+ const names=l?['Tümü','Mobil','PC','XR','Web','Araştırma']:types
+ let expanded=[...el('archive').querySelectorAll('details[open]')].map(e=>e.id)
+ el('archive').innerHTML=heading(t('27 PROJECTS & PROTOTYPES','27 PROJE VE PROTOTİP'),t('Project archive','Proje arşivi'))+'<div class="row">'+names.map((n,i)=>'<button data-cat="'+i+'" aria-pressed="'+(cat===i)+'">'+n+'</button>').join('')+'</div>'+archive.map((a,i)=>{
+ if(cat&&types[cat]!==a[1])return ''
+ const pics=a[2]?'<div class="shots">'+a[2].split(',').map((n,j)=>'<img loading="lazy" alt="'+a[0]+' '+(j+1)+'" src="'+n+'.jpeg">').join('')+'</div>':''
+ return '<details class="record" id="item-'+i+'" '+(expanded.includes('item-'+i)?'open':'')+'><summary><small>'+names[types.indexOf(a[1])]+'</small>'+(a[2]?'<img class="thumb" loading="lazy" src="'+a[2].split(',')[0]+'.jpeg" alt="">':'<span class="glyph">'+['','◈','✦','◎','‹/›','∿'][types.indexOf(a[1])]+'</span>')+a[0]+'</summary><p>'+a[3+l]+'</p>'+pics+'</details>'
+ }).join('')
+ el('archive').onclick=e=>{if(e.target.dataset.cat!==undefined){cat=+e.target.dataset.cat;studio();el('archive').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
+ el('skills').innerHTML=heading(t('EXPERIENCE','DENEYİM'),t('Where I’ve worked','Çalışma geçmişim'))+
+ '<div class="bio"><div><small>2025 —</small><h3>'+t('Independent & freelance','Bağımsız projeler')+'</h3></div><p>'+t('I took THEO from environment design to store submission and built Cebirsel Hazineler for a university lecturer. Alongside client games, I prototyped web tools for restaurant menus and personal finance.','THEO’yu çevre tasarımından mağazaya gönderime kadar üstlendim. Bir öğretim görevlisi için Cebirsel Hazineler’i geliştirdim. Oyun projelerinin yanında restoran menüleri ve kişisel finans için web araçları prototipledim.')+'</p></div>'+
+ '<div class="bio"><div><small>12 / 2020 — 10 / 2025</small><h3>EYPONR Games</h3></div><p>'+t('I worked on mobile and PC games for children, especially music and learning experiences. My work ranged from designing levels to optimizing scenes, testing multiplayer and preparing WebGL builds for Yandex Games.','Özellikle müzik ve eğitim odaklı mobil ve PC oyunlarında çalıştım. Bölüm tasarımı ve sahne optimizasyonundan çok oyunculu testlere ve Yandex Games için WebGL sürümlerine kadar farklı görevler aldım.')+'</p></div><br><br>'+
+ heading(t('TOOLS & PRACTICE','ARAÇLAR VE UYGULAMALAR'),t('Skills','Beceriler'))+skills.map(a=>'<div class="skill"><h3>'+a[l]+'</h3><div><p>'+a[l+2]+'</p><b>'+a[4]+'</b></div></div>').join('')
+ const opened=[...el('training').querySelectorAll('details[open]')].map(d=>d.id)
+ el('training').innerHTML=heading(t('EDUCATION','EĞİTİM'),t('Education & certificates','Eğitim ve sertifikalar'))+
+ '<div class="bio"><h3>Anadolu Üniversitesi</h3><p>2021 – 2023 · '+t('Web Design and Coding','Web Tasarımı ve Kodlama')+'</p></div><div class="bio"><h3>Fırat Üniversitesi</h3><p>2014 – 2019 · '+t('Energy Systems Engineering studies','Enerji Sistemleri Mühendisliği eğitimi')+'</p></div>'+
+ training.map((a,i)=>'<details class="record" id="cert'+i+'" '+(opened.includes('cert'+i)?'open':'')+'><summary>'+a[l]+' ('+a[2].length+')</summary><ul>'+a[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('')
+}
+const nav=document.querySelector('nav'),menu=document.querySelector('#menu')
+function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'}
+menu.onclick=()=>toggle(!nav.classList.contains('open'))
+nav.onclick=()=>toggle(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+document.addEventListener('language',studio)
+studio()
+})()
