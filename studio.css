@@ -139,3 +139,14 @@ h1{letter-spacing:-.046em}
 #work .bar{padding-bottom:8px}
 .toolset span{font-size:13px}
 }
+
+.toolset{gap:10px 18px;margin:12px 0 23px}
+.toolset .brand{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.25 "Segoe UI",sans-serif;background:none;padding:5px 0;color:#eef3fc}
+.brand img{object-fit:contain;transition:transform .25s}
+.brand:hover img:not(.mark-dotween){transform:translateY(-2px) scale(1.08)}
+.brand :is(.mark-unity,.mark-steam,.mark-webgl,.mark-github,.mark-openxr){filter:brightness(0) invert(1)}
+.brand .mark-googleadmob{filter:brightness(0) invert(1)}
+.brand :is(.mark-openxr,.mark-webgl){width:49px}
+.brand .mark-dotween{object-fit:none;object-position:left center;transform:scale(.4);width:60px;height:60px;margin:-18px;pointer-events:none}
+.toolset .secondary{flex-basis:100%;font-size:15px;color:#b3c2d7;line-height:1.7;word-spacing:2px}
+@media(max-width:600px){.toolset{gap:8px 14px}.toolset .brand{font-size:14px}.brand img{height:24px}.toolset .secondary{font-size:14px}}

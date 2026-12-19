@@ -245,11 +245,28 @@ mapDemo()
  const symbols=['M9 5 2 12l7 7m6-14 7 7-7 7M14 3l-4 18','M3 10v4m4-9v14m5-17v20m5-16v12m4-9v6','M5 7v9m14-9v9M7 5h10M7 18h10M3 3h4v4H3zM17 3h4v4h-4zM3 16h4v4H3zM17 16h4v4h-4z','M4 13h4l3-9 3 16 3-9h4','M3 20v-2a6 6 0 0112 0v2M6 7a3 3 0 106 0 3 3 0 10-6 0M16 5a3 3 0 010 6m1 3q5 0 5 6']
  el('skills').innerHTML=heading(t('TOOLS IN ACTION','ARAÇLAR VE UYGULAMALAR'),t('Skills','Beceriler'))+
  '<div class="skillset"><div class="skillnav">'+skills.map((a,i)=>`<button data-skill="${i}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbols[i]}"/></svg>${a[l]}</button>`).join('')+'</div><div id="skillproof" aria-live="polite"></div></div>'
+ const iconFiles={
+ 'Unity 6':'unity','C#':'csharp',DOTween:'dotween.png',Photoshop:'photoshop',
+ Illustrator:'illustrator','After Effects':'aftereffects','Premiere Pro':'premierepro',
+ Blender:'blender',Polyphone:'polyphone.ico',Mirror:'mirror.png','Unity Netcode':'unity',
+ Steam:'steam',OpenXR:'openxr','Unity Profiler':'unity','Android Logcat':'android',
+ AdMob:'googleadmob',WebGL:'webgl',HTML5:'html5',JavaScript:'javascript',
+ Git:'git',GitHub:'github',Trello:'trello'
+ }
+ function toolkit(text){
+ const items=text.split(' · ')
+ const brands=items.filter(x=>iconFiles[x]).map(x=>{
+ const name=iconFiles[x],file=name.includes('.')?name:name+'.svg'
+ return `<span class="brand"><img class="mark-${name.split('.')[0]}" src="logos/${file}" alt="" width="27" height="27">${x}</span>`
+ }).join('')
+ const other=items.filter(x=>!iconFiles[x])
+ return brands+(other.length?'<div class="secondary">'+other.join('  ·  ')+'</div>':'')
+ }
  function showSkill(i){
  skillIndex=i
  const a=skills[i],j=samples[i],p=projects[j]
  el('skills').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
- el('skillproof').innerHTML=`<small>${t('PROJECT','PROJE')} / 0${j+1}</small><h3>${p[0]}</h3><p>${examples[i][l]}</p><small>${t("My toolkit","Kullandığım araçlar")}</small><div class="toolset">${a[4].split(' · ').map(x=>'<span>'+x+'</span>').join('')}</div><a href="#${ids[j]}">${t('See project','Projeyi gör')} ↗</a>`
+ el('skillproof').innerHTML=`<small>${t('PROJECT','PROJE')} / 0${j+1}</small><h3>${p[0]}</h3><p>${examples[i][l]}</p><small>${t("My toolkit","Kullandığım araçlar")}</small><div class="toolset">${toolkit(a[4])}</div><a href="#${ids[j]}">${t('See project','Projeyi gör')} ↗</a>`
  }
  el('skills').onclick=e=>{const btn=e.target.closest('button');if(btn)showSkill(+btn.dataset.skill)}
  showSkill(skillIndex)
