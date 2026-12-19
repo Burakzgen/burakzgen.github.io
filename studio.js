@@ -172,7 +172,7 @@ const training=[
 ['Unity & C#','Unity ve C#',['Unity C# | Profesyonel Düzeyde Mobil Oyun Geliştirme','Unity 2D Temel C# ve Doğru Kodlama Eğitimi','10 Adet Hyper-Casual Oyun Yapımı','Unity C# | Unity Sıfırdan Profesyonel Seviyeye Gelin','Beginner’s Guide to Multiplayer Game Development in Unity','C# Başlangıç ve İleri Düzey','The Ultimate Guide to Making a 2D Strategy Game in Unity','Unity ile Sıfırdan Çeşitli Oyun Sistemlerini Öğrenin','Unity ile Eğitici Oyunlar','Unity ile Dijital Oyun Geliştirmeye Giriş']]]
 let cat=0,skillIndex=0
 const allCourses=training.flatMap(entry=>entry[2])
-const courseFile=index=>'certificates/course-'+String(index+1).padStart(2,'0')+'.png'
+const courseFile=index=>'certificates/course-'+String(index+1).padStart(2,'0')+'.png?v=cert2'
 const viewer=document.createElement('dialog')
 viewer.id='cert-viewer'
 viewer.setAttribute('aria-labelledby','course-name')
@@ -187,7 +187,7 @@ function showCourse(n){
  field('img').src=courseFile(current)
  field('img').alt=allCourses[current]
  field('#course-name').textContent=allCourses[current]
- field('#notice').textContent=tr?'Kişisel bilgiler gizlendi.':'Personal details removed.'
+ field('#notice').textContent=tr?'Burak Özgen · Diğer kişisel bilgiler gizlendi.':'Burak Özgen · Other personal details hidden.'
  field('.dismiss').ariaLabel=tr?'Kapat':'Close'
  field('.before').ariaLabel=tr?'Önceki sertifika':'Previous certificate'
  field('.after').ariaLabel=tr?'Sonraki sertifika':'Next certificate'
