@@ -172,11 +172,11 @@ const training=[
 ['Unity & C#','Unity ve C#',['Unity C# | Profesyonel Düzeyde Mobil Oyun Geliştirme','Unity 2D Temel C# ve Doğru Kodlama Eğitimi','10 Adet Hyper-Casual Oyun Yapımı','Unity C# | Unity Sıfırdan Profesyonel Seviyeye Gelin','Beginner’s Guide to Multiplayer Game Development in Unity','C# Başlangıç ve İleri Düzey','The Ultimate Guide to Making a 2D Strategy Game in Unity','Unity ile Sıfırdan Çeşitli Oyun Sistemlerini Öğrenin','Unity ile Eğitici Oyunlar','Unity ile Dijital Oyun Geliştirmeye Giriş']]]
 let cat=0,skillIndex=0
 const allCourses=training.flatMap(entry=>entry[2])
-const courseFile=index=>'certificates/course-'+String(index+1).padStart(2,'0')+'.png?v=cert2'
+const courseFile=index=>'certificates/course-'+String(index+1).padStart(2,'0')+'.png?v=cert3'
 const viewer=document.createElement('dialog')
 viewer.id='cert-viewer'
 viewer.setAttribute('aria-labelledby','course-name')
-viewer.innerHTML='<div class="cert-top"><small id="course-count"></small><button type="button" class="dismiss">×</button></div><div class="paper"><img alt=""></div><div class="cert-foot"><button type="button" class="before">←</button><div aria-live="polite"><strong id="course-name"></strong><span id="notice"></span></div><button type="button" class="after">→</button></div>'
+viewer.innerHTML='<div class="cert-top"><small id="course-count"></small><button type="button" class="dismiss">×</button></div><div class="paper"><img alt=""></div><div class="cert-foot"><button type="button" class="before">←</button><div aria-live="polite"><strong id="course-name"></strong></div><button type="button" class="after">→</button></div>'
 document.body.appendChild(viewer)
 let current=0
 function showCourse(n){
@@ -187,7 +187,6 @@ function showCourse(n){
  field('img').src=courseFile(current)
  field('img').alt=allCourses[current]
  field('#course-name').textContent=allCourses[current]
- field('#notice').textContent=tr?'Burak Özgen · Diğer kişisel bilgiler gizlendi.':'Burak Özgen · Other personal details hidden.'
  field('.dismiss').ariaLabel=tr?'Kapat':'Close'
  field('.before').ariaLabel=tr?'Önceki sertifika':'Previous certificate'
  field('.after').ariaLabel=tr?'Sonraki sertifika':'Next certificate'

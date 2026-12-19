@@ -160,7 +160,6 @@ h1{letter-spacing:-.046em}
 #cert-viewer{background:#0d1624;max-height:96dvh;width:min(94%,1024px);border-radius:14px}
 .cert-top,.cert-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 15px}
 .cert-foot{text-align:center;padding:14px}
-#notice{display:block;color:#bac4d4;font-size:13px;margin-top:3px}
 #cert-viewer button{flex-shrink:0;width:44px;height:44px;font-size:24px;border-radius:50%;background:#1b2739}
 #cert-viewer button:hover{color:#ff9b5b}
 .paper{display:flex;justify-content:center;align-items:center;background:#080d16;min-height:100px}
